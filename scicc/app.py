@@ -225,7 +225,7 @@ const $=id=>document.getElementById(id);
 const money=(v,c='USD')=>typeof v==='number'?new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:v<1?6:2}).format(v):'—';
 const compact=v=>typeof v==='number'?new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(v):'—';
 const pct=v=>typeof v==='number'?v.toFixed(2)+'%':'—';
-const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
 async function load(){const p=new URLSearchParams();if($('q').value.trim())p.set('q',$('q').value.trim());if($('sector').value!=='All')p.set('sector',$('sector').value);p.set('sort',$('sort').value);
 try{const r=await fetch('/api/screener?'+p);const d=await r.json();if(!r.ok)throw Error(d.detail||'Feed error');
 $('fx').textContent=d.usd_inr?'₹'+Number(d.usd_inr).toFixed(2):'—';$('meta').textContent='Updated: '+(d.updated_at||'waiting')+' · '+d.count+' assets · refresh every 60s';$('warn').textContent=d.last_error||'';
