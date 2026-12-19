@@ -16,8 +16,8 @@ FastAPI dashboard and API baseline for research-only cryptocurrency market monit
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app:app --host 127.0.0.1 --port 8000
+pip install -r scicc/requirements.txt
+uvicorn scicc.app:app --host 127.0.0.1 --port 8000
 ```
 Open http://127.0.0.1:8000.
 
